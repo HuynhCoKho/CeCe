@@ -1,4 +1,4 @@
-var STATS_SPREADSHEET_ID = '1gNbDyTqyEy8L5z8-b-1mdADHTWT6rLvvARSch1VQ8xM';
+var STATS_SPREADSHEET_ID = PropertiesService.getScriptProperties().getProperty('STATS_SPREADSHEET_ID');
 var VISITORS_SHEET = 'Visitors';
 var PLAYS_SHEET = 'Plays';
 var SCORES_SHEET = 'Scores';
@@ -34,11 +34,7 @@ function doGet(e) {
 function setupCeCeStats() {
   var spreadsheet = getStatsSpreadsheet_();
   ensureSheets_(spreadsheet);
-  return {
-    ok: true,
-    spreadsheetId: spreadsheet.getId(),
-    spreadsheetUrl: spreadsheet.getUrl()
-  };
+  return { ok: true };
 }
 
 function handleVisit_(visitorId, level) {
@@ -98,7 +94,7 @@ function readStats_(level) {
 }
 
 function getStatsSpreadsheet_() {
-  var spreadsheet = SpreadsheetApp.openById(STATS_SPREADSHEET_ID);
+  var spreadsheet = SpreadsheetApp.openById(requireConfiguredSpreadsheetId_());
   ensureSheets_(spreadsheet);
   return spreadsheet;
 }
@@ -222,4 +218,10 @@ function output_(callback, payload) {
   return ContentService
     .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function requireConfiguredSpreadsheetId_() {
+  var id = String(STATS_SPREADSHEET_ID || '').trim();
+  if (!id) throw new Error('Chưa cấu hình STATS_SPREADSHEET_ID trong Script properties.');
+  return id;
 }

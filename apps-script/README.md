@@ -2,7 +2,7 @@
 
 Backend nay la Google Apps Script nhe cho game CeCe. Script ghi vao Google Sheet:
 
-https://docs.google.com/spreadsheets/d/1gNbDyTqyEy8L5z8-b-1mdADHTWT6rLvvARSch1VQ8xM/edit
+Dat `STATS_SPREADSHEET_ID` trong **Project Settings > Script properties** bang ID bang tinh hien dung truoc khi chay `setupCeCeStats`.
 
 Lan dau chay, script se tao them cac tab neu chua co:
 
